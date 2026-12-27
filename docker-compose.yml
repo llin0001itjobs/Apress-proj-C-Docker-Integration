@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DB_PATH: /app/data/app.db
+      APP_TITLE: Node.js 26 Dockerized Full-Stack App
+    volumes:
+      # Persist SQLite database & WAL files across container restarts
+      - sqlite_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
